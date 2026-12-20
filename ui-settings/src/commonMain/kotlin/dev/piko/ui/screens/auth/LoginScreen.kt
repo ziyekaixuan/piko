@@ -155,7 +155,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private const val PIKPAK_SIGN_UP_URL = "https://mypikpak.com/drive/login"
-private const val PIKO_GITHUB_URL = "https://github.com/NihilDigit/piko"
+private const val PIKO_GITHUB_URL = "https://github.com/ziyekaixuan/piko"
 
 /**
  * 登录页。整页一块，表单居中限宽，品牌是表单顶上的图标。

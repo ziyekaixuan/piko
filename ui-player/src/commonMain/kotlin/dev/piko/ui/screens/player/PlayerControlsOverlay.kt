@@ -604,12 +604,6 @@ fun MobilePlayerControls(
                         onDismiss = { ui.showResumeTip = false },
                     )
                 }
-                FullscreenPromptButton(
-                    visible = layoutPrefs.showPortraitFullscreenPrompt && !isFullscreen && !ui.isLocked &&
-                        !isLandscape && isLandscapeVideo == true &&
-                        errorMessage == null && !modalOverlayOpen && !isSeeking && !speedOverlayActive,
-                    onClick = onToggleFullscreen,
-                )
                 RestoreViewPromptButton(
                     // 与其它底栏控件同一套显隐门控，避免常驻底部遮挡字幕
                     visible = chromeVisible && !isSeeking && !speedOverlayActive &&

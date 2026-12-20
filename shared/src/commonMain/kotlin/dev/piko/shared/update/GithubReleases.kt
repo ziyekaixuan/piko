@@ -303,8 +303,8 @@ class GithubReleaseClient(
          * 它也取不到 Release 附件。
          */
         val LATEST_RELEASE_SOURCES = listOf(
-            "https://api.github.com/repos/NihilDigit/piko/releases/latest",
-            "${GITHUB_PREFIX}NihilDigit/piko/releases/latest/download/$RELEASE_MANIFEST",
+            "https://api.github.com/repos/ziyekaixuan/piko/releases/latest",
+            "${GITHUB_PREFIX}ziyekaixuan/piko/releases/latest/download/$RELEASE_MANIFEST",
         )
 
         /** release.yml 为每个版本附上的 Release 信息，与 GitHub API 的 releases/latest 同形。 */

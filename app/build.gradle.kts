@@ -25,10 +25,10 @@ require(!releaseSigningConfigured || releaseSigningValues.all { it.isPresent }) 
     "Release signing requires ANDROID_KEYSTORE_PATH, ANDROID_KEYSTORE_PASSWORD, " +
         "ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD together."
 }
-val appVersionName = providers.environmentVariable("PIKO_VERSION_NAME").orElse("0.2.1")
+val appVersionName = providers.environmentVariable("PIKO_VERSION_NAME").orElse("1.7.2")
 val appVersionCode = providers.environmentVariable("PIKO_VERSION_CODE")
     .map { it.toInt() }
-    .orElse(2001)
+    .orElse(1007002)
 require(appVersionCode.get() > 0) { "PIKO_VERSION_CODE must be greater than zero." }
 
 val isReleaseTaskRequested = gradle.startParameter.taskNames.any {
@@ -55,7 +55,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.piko"
+        applicationId = "io.github.ziyekaixuan.piko"
         minSdk = 26
         targetSdk = 37
         versionCode = appVersionCode.get()
@@ -359,7 +359,7 @@ val verifyDebugManifestPermissions = tasks.register<VerifyMergedManifestPermissi
     packagedManifestsDir.set(
         tasks.named<ProcessPackagedManifestTask>("processDebugManifestForPackage").flatMap { it.packageManifests },
     )
-    applicationId.set("dev.piko.debug")
+    applicationId.set("io.github.ziyekaixuan.piko.debug")
     allowDebuggable.set(true)
 }
 
@@ -372,7 +372,7 @@ val verifyReleaseManifestPermissions = tasks.register<VerifyMergedManifestPermis
     packagedManifestsDir.set(
         tasks.named<ProcessPackagedManifestTask>("processReleaseManifestForPackage").flatMap { it.packageManifests },
     )
-    applicationId.set("dev.piko")
+    applicationId.set("io.github.ziyekaixuan.piko")
     allowDebuggable.set(false)
 }
 
