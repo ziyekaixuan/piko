@@ -114,7 +114,6 @@ internal enum class CustomizationTab {
 internal sealed interface SlotSelection {
     data class CenterSlot(val position: CenterSlotPosition) : SlotSelection
     data class PanelItem(val bar: PlayerBarSlot, val index: Int) : SlotSelection
-    data object PortraitFullscreenPrompt : SlotSelection
 }
 
 /**
@@ -184,10 +183,6 @@ fun PlayerCustomizationPage(
         }
         val current = selection
         if (activeMode == null || activeLayout == null) {
-            selection = null
-            return@LaunchedEffect
-        }
-        if (current == SlotSelection.PortraitFullscreenPrompt && activeMode != PlayerLayoutMode.VideoPortrait) {
             selection = null
             return@LaunchedEffect
         }
@@ -412,8 +407,10 @@ fun PlayerCustomizationPage(
         onUpdate { PlayerLayoutPrefs.Default }
     }
 
+    val rootSnackbar = dev.piko.ui.LocalRootSnackbar.current
     PikoScaffold(
         modifier = modifier.fillMaxSize(),
+        snackbarHost = { dev.piko.ui.components.PikoSnackbarHost(rootSnackbar) },
         island = IslandPage(header = {
             TooltipIconButton(
                 icon = Icons.AutoMirrored.Outlined.ArrowBack,
@@ -613,10 +610,6 @@ fun PlayerCustomizationPage(
                                 dropTarget = currentDropTarget,
                                 onFinishDrag = finishDrag,
                                 compactPreviewHeight = null,
-                                onTogglePortraitFullscreenPrompt = {
-                                    onUpdate { it.copy(showPortraitFullscreenPrompt = !it.showPortraitFullscreenPrompt) }
-                                    selection = SlotSelection.PortraitFullscreenPrompt
-                                },
                             )
                         }
 
@@ -765,10 +758,6 @@ fun PlayerCustomizationPage(
                                 dropTarget = currentDropTarget,
                                 onFinishDrag = finishDrag,
                                 compactPreviewHeight = compactHeightLimit,
-                                onTogglePortraitFullscreenPrompt = {
-                                    onUpdate { it.copy(showPortraitFullscreenPrompt = !it.showPortraitFullscreenPrompt) }
-                                    selection = SlotSelection.PortraitFullscreenPrompt
-                                },
                             )
                         }
 

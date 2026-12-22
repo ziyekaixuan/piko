@@ -462,41 +462,6 @@ internal fun SelectionInspectorCard(
                     }
                 }
 
-                SlotSelection.PortraitFullscreenPrompt -> {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Fullscreen,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Text(
-                            text = stringResource(Res.string.player_custom_portrait_fullscreen_prompt),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f),
-                        )
-                        TooltipIconButton(
-                            icon = Icons.Filled.Close,
-                            label = closeLabel,
-                            onClick = { onSelect(null) },
-                        )
-                    }
-                    CompactSwitchRow(
-                        title = tr("显示悬浮按钮", "Show floating prompt", "フローティングボタンを表示", "플로팅 버튼 표시", "顯示懸浮按鈕"),
-                        subtitle = stringResource(Res.string.player_custom_portrait_fullscreen_prompt_desc),
-                        checked = prefs.showPortraitFullscreenPrompt,
-                        onCheckedChange = { show ->
-                            onUpdate { it.copy(showPortraitFullscreenPrompt = show) }
-                        },
-                    )
-                }
 
                 is SlotSelection.PanelItem -> {
                     val bar = selection.bar

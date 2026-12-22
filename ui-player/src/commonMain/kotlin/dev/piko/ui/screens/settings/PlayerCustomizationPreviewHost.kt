@@ -67,7 +67,6 @@ import dev.piko.ui.screens.clips.ClipFeedTopBar
 import dev.piko.ui.screens.player.CustomizablePlayerBottomBar
 import dev.piko.ui.screens.player.CustomizablePlayerTopBar
 import dev.piko.ui.screens.player.DoubleTapSeekHint
-import dev.piko.ui.screens.player.FullscreenPromptButtonContent
 import dev.piko.ui.screens.player.LocalPlayerLayoutPrefs
 import dev.piko.ui.screens.player.PlayerBarEditScope
 import dev.piko.ui.screens.player.PlayerBarEnvironment
@@ -99,7 +98,6 @@ internal fun PreviewCanvasSection(
     dropTarget: DropTarget?,
     onFinishDrag: () -> Unit,
     compactPreviewHeight: Dp?,
-    onTogglePortraitFullscreenPrompt: () -> Unit,
 ) {
     CompositionLocalProvider(LocalPlayerLayoutPrefs provides prefs) {
         when {
@@ -109,7 +107,6 @@ internal fun PreviewCanvasSection(
                     layout = activeLayout,
                     statusBar = prefs.statusBar,
                     seekButtonSeconds = prefs.seekButtonSeconds,
-                    showPortraitFullscreenPrompt = prefs.showPortraitFullscreenPrompt,
                     transportInCenter = transportInCenter,
                     previewIndicators = previewIndicators,
                     selection = selection,
@@ -118,7 +115,6 @@ internal fun PreviewCanvasSection(
                     compactMaxHeight = compactPreviewHeight,
                     onSelect = onSelect,
                     onFinishDrag = onFinishDrag,
-                    onTogglePortraitFullscreenPrompt = onTogglePortraitFullscreenPrompt,
                 )
             }
 
@@ -154,7 +150,6 @@ internal fun PlayerPreviewCanvas(
     layout: PlayerFormFactorLayout,
     statusBar: PlayerStatusBarConfig,
     seekButtonSeconds: Int,
-    showPortraitFullscreenPrompt: Boolean,
     transportInCenter: Boolean,
     previewIndicators: Boolean = false,
     selection: SlotSelection?,
@@ -163,7 +158,6 @@ internal fun PlayerPreviewCanvas(
     compactMaxHeight: Dp?,
     onSelect: (SlotSelection) -> Unit,
     onFinishDrag: () -> Unit,
-    onTogglePortraitFullscreenPrompt: () -> Unit,
 ) {
     val activePlaced = dragState.activeDrag?.payload as? DragPayload.PlacedBarItem
     val topBarDropIndex = (dropTarget as? DropTarget.BarInsert)
@@ -498,29 +492,6 @@ internal fun PlayerPreviewCanvas(
                                 )
                             }
 
-                            if (mode == PlayerLayoutMode.VideoPortrait && !previewIndicators) {
-                                val promptSelected = selection == SlotSelection.PortraitFullscreenPrompt
-                                Box(
-                                    modifier = Modifier
-                                        .align(Alignment.BottomCenter)
-                                        .padding(bottom = 96.dp)
-                                        .then(
-                                            if (promptSelected) {
-                                                Modifier
-                                                    .border(2.dp, primary, CircleShape)
-                                                    .padding(3.dp)
-                                            } else {
-                                                Modifier
-                                            },
-                                        ),
-                                ) {
-                                    FullscreenPromptButtonContent(
-                                        onClick = onTogglePortraitFullscreenPrompt,
-                                        muted = !showPortraitFullscreenPrompt,
-                                        modifier = Modifier.alpha(if (showPortraitFullscreenPrompt) 1f else 0.58f),
-                                    )
-                                }
-                            }
 
                             CustomizablePlayerBottomBar(
                                 env = previewEnv,

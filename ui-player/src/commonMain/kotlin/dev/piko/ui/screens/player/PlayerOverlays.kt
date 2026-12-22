@@ -4,6 +4,7 @@ import dev.piko.ui.resources.*
 import dev.piko.ui.i18n.stringResource
 
 import dev.piko.shared.i18n.tr
+import dev.piko.ui.components.PikoSnackbarCard
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
@@ -73,60 +74,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 /**
- * 竖屏放横屏片子时的全屏入口，落在画面下方的黑边里。
- *
- * 全屏入口在底栏那排图标里太远，这里在拇指位置再给一个。用 Small 规格：Medium 在黑边里
- * 比中央的播放键还抢眼，而它只是个次要入口。位置由 [PlayerBottomStack] 统一安排。
- */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-internal fun FullscreenPromptButton(
-    visible: Boolean,
-    onClick: () -> Unit,
-) {
-    val motion = MaterialTheme.motionScheme
-    AnimatedVisibility(
-        visible = visible,
-        enter = fadeIn(motion.defaultEffectsSpec()) + slideInVertically(motion.defaultSpatialSpec()) { it / 2 },
-        exit = fadeOut(motion.fastEffectsSpec()) + slideOutVertically(motion.fastSpatialSpec()) { it / 2 },
-    ) {
-        FullscreenPromptButtonContent(onClick = onClick)
-    }
-}
-
-/** 竖屏全屏悬浮入口按钮本体，由真实播放页与 `PlayerCustomizationPage` 共用，保持外观 1:1 一致。 */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-internal fun FullscreenPromptButtonContent(
-    onClick: () -> Unit,
-    muted: Boolean = false,
-    modifier: Modifier = Modifier,
-) {
-    val fixed = dev.piko.ui.theme.LocalFixedColors.current
-    Button(
-        onClick = onClick,
-        shapes = ButtonDefaults.shapes(),
-        colors = if (!muted) {
-            ButtonDefaults.buttonColors()
-        } else {
-            ButtonDefaults.buttonColors(
-                containerColor = playerContainerColor().copy(alpha = 0.55f),
-                contentColor = fixed.OnMedia.copy(alpha = 0.55f),
-            )
-        },
-        modifier = modifier,
-    ) {
-        Icon(
-            imageVector = if (!muted) Icons.Filled.Fullscreen else Icons.Filled.VisibilityOff,
-            contentDescription = null,
-            modifier = Modifier.size(ButtonDefaults.IconSize),
-        )
-        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-        Text(stringResource(Res.string.text_play_fullscreen), maxLines = 1)
-    }
-}
-
-/**
  * 双指放大或框选填充生效时的「还原画面」浮窗胶囊按钮，随控件栏显隐浮在画面底部，
  * 一键回到原始画面与适应屏幕。
  */
@@ -174,25 +121,12 @@ internal fun ResumeTipCapsule(
         enter = fadeIn(motion.defaultEffectsSpec()) + slideInVertically(motion.defaultSpatialSpec()) { it },
         exit = fadeOut(motion.fastEffectsSpec()) + slideOutVertically(motion.fastSpatialSpec()) { it },
     ) {
-        // 与 SnackbarHost 里 withDismissAction 的提示保持同一形态：操作之外再给一个关闭
-        Snackbar(
-            action = {
-                // TextButton 自带的内容色是 primary，会盖掉 Snackbar 给操作区的 inversePrimary；
-                // 在反色的提示条上要用后者，与 SnackbarHost 默认的写法一致
-                TextButton(
-                    onClick = onRestart,
-                    colors = ButtonDefaults.textButtonColors(contentColor = SnackbarDefaults.actionColor),
-                ) { Text(stringResource(Res.string.text_play_from_start)) }
-            },
-            dismissAction = {
-                IconButton(onClick = onDismiss) {
-                    Icon(Icons.Filled.Close, contentDescription = tr("关闭", "Close", "閉じる", "닫기", "關閉"))
-                }
-            },
-            modifier = Modifier.widthIn(max = 480.dp),
-        ) {
-            Text(tr("从 ${formatTime(resumedPositionMillis)} 继续播放", "Resume at ${formatTime(resumedPositionMillis)}", "${formatTime(resumedPositionMillis)} から再生", "${formatTime(resumedPositionMillis)}부터 이어 재생", "從 ${formatTime(resumedPositionMillis)} 繼續播放"))
-        }
+        PikoSnackbarCard(
+            message = tr("从 ${formatTime(resumedPositionMillis)} 继续播放", "Resume at ${formatTime(resumedPositionMillis)}", "${formatTime(resumedPositionMillis)} から再生", "${formatTime(resumedPositionMillis)}부터 이어 재생", "從 ${formatTime(resumedPositionMillis)} 繼續播放"),
+            actionLabel = stringResource(Res.string.text_play_from_start),
+            onAction = onRestart,
+            onDismiss = onDismiss,
+        )
     }
 }
 
